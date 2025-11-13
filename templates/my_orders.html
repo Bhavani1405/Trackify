@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="text-success mb-4">🧾 My Orders</h2>
+
+  {% if orders %}
+  <div class="row">
+    {% for order in orders %}
+    <div class="col-md-6 mb-4">
+      <div class="card shadow-sm hover-card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
+            <h5>Order #{{ order.id }}</h5>
+            <span class="badge bg-secondary">{{ order.status }}</span>
+          </div>
+          <p><strong>Restaurant:</strong> {{ order.restaurant.name }}</p>
+          <p><strong>Total:</strong> ₹{{ "%.2f"|format(order.total_price) }}</p>
+          <p><strong>Placed on:</strong> {{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+
+          <h6>Items:</h6>
+          <ul class="list-group mb-3">
+            {% for item in order.items %}
+            <li class="list-group-item d-flex justify-content-between">
+              {{ item.menu_item.name }} x{{ item.quantity }}
+              <span>₹{{ "%.2f"|format(item.price_per_item * item.quantity) }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+
+          {% if order.status == 'Delivered' and not order.review %}
+          <a href="{{ url_for('review_order', order_id=order.id) }}" class="btn btn-success btn-sm w-100">Leave Review</a>
+          {% elif order.review %}
+          <div class="mt-3 p-2 rounded-3 bg-light">
+            <h6>Your Review</h6>
+            <div class="d-flex align-items-center mb-1">
+              <span class="text-warning">⭐</span>
+              <span class="fw-bold">{{ order.review.rating }}/5</span>
+            </div>
+            <p class="text-muted">{{ order.review.comment }}</p>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="alert alert-info text-center">No orders yet 🕒</div>
+  {% endif %}
+</div>
+{% endblock %}

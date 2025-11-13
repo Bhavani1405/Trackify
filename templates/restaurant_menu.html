@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-3">
+  <h2 class="text-success fw-bold">{{ restaurant.name }}</h2>
+  <p class="text-muted">{{ restaurant.cuisine_type }} • {{ restaurant.address }}</p>
+
+  <div class="row mt-4">
+    {% for item in menu_items %}
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm h-100">
+        <div class="card-body d-flex flex-column justify-content-between">
+          <div>
+            <h5 class="text-success">{{ item.name }}</h5>
+            <p class="text-muted">{{ item.description or 'No description' }}</p>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mt-2">
+            <span class="fw-bold">₹{{ "%.2f"|format(item.price) }}</span>
+            {% if current_user.is_authenticated and current_user.role == 'customer' %}
+            <form method="POST" action="{{ url_for('add_to_cart', item_id=item.id) }}">
+              <button class="btn btn-outline-success btn-sm"><i class="bi bi-cart-plus"></i> Add</button>
+            </form>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <p class="text-center text-muted fst-italic">No menu items available yet.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

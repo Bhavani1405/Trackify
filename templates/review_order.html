@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="text-success mb-3">Review Order #{{ order.id }}</h2>
+
+<form method="POST">
+  <div class="mb-3">
+    <label class="form-label">Rating (1-5)</label>
+    <input type="number" class="form-control" name="rating" min="1" max="5" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Comment</label>
+    <textarea class="form-control" name="comment" rows="3"></textarea>
+  </div>
+  <button class="btn btn-success">Submit Review</button>
+</form>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="text-success mb-3">Your Cart</h2>
+
+{% if cart_items %}
+<table class="table">
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>Qty</th>
+      <th>Price</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c in cart_items %}
+    <tr>
+      <td>{{ c.item.name }}</td>
+      <td>{{ c.quantity }}</td>
+      <td>₹{{ "%.2f"|format(c.item.price * c.quantity) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h5>Total: ₹{{ "%.2f"|format(total_price) }}</h5>
+<a href="{{ url_for('checkout') }}" class="btn btn-success">Checkout</a>
+
+{% else %}
+<p class="text-muted fst-italic">Your cart is empty.</p>
+{% endif %}
+{% endblock %}

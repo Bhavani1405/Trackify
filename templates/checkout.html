@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="text-success mb-3">Checkout</h2>
+
+<form method="POST" class="row g-3">
+  <div class="col-md-6">
+    <input type="text" class="form-control" name="name" placeholder="Full Name" required>
+  </div>
+  <div class="col-md-6">
+    <input type="text" class="form-control" name="phone" placeholder="Phone Number" required>
+  </div>
+  <div class="col-12">
+    <input type="text" class="form-control" name="address" placeholder="Delivery Address" required>
+  </div>
+  <div class="col-12">
+    <button class="btn btn-success">Place Order - ₹{{ "%.2f"|format(total_price) }}</button>
+  </div>
+</form>
+{% endblock %}
